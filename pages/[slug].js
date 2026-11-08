@@ -84,7 +84,7 @@ export async function getStaticProps ({ params: { slug } }) {
 
   if (!post) return { notFound: true }
 
-  const blockMap = await getPostBlocks(post.id)
+  const blockMap = await getPostBlocks(post.id, posts)
   const emailHash = createHash('md5')
     .update(clientConfig.email)
     .digest('hex')

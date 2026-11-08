@@ -1,4 +1,7 @@
 module.exports = {
+  experimental: {
+    cpus: 1
+  },
   images: {
     domains: ['gravatar.com']
   },

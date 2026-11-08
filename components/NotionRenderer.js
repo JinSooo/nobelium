@@ -4,6 +4,7 @@ import { NotionRenderer as Renderer } from 'react-notion-x'
 import { getTextContent } from 'notion-utils'
 import { FONTS_SANS, FONTS_SERIF } from '@/consts'
 import { useConfig } from '@/lib/config'
+import mapImageUrl from '@/lib/notion/mapImageUrl'
 import Toggle from '@/components/notion-blocks/Toggle'
 
 // Lazy-load some heavy components & override the renderers of some block types
@@ -136,6 +137,7 @@ export default function NotionRenderer (props) {
       <Renderer
         components={components}
         mapPageUrl={mapPageUrl}
+        mapImageUrl={mapImageUrl}
         {...props}
       />
     </>

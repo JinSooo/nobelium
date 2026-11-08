@@ -10,27 +10,28 @@ const NavBar = () => {
   const locale = useLocale()
   const links = [
     { id: 0, name: locale.NAV.INDEX, to: BLOG.path || '/', show: true },
+    { id: 'weekly', name: 'Weekly', to: '/weekly', show: true },
     { id: 1, name: locale.NAV.PROJECTS, to: '/projects', show: true },
     { id: 2, name: locale.NAV.ABOUT, to: '/about', show: BLOG.showAbout },
     { id: 3, name: locale.NAV.RSS, to: '/feed', show: true, external: true },
     // { id: 4, name: locale.NAV.SEARCH, to: '/search', show: true }
   ]
   return (
-    <div className="flex-shrink-0">
-      <ul className="flex flex-row">
+    <nav aria-label="Main navigation" className="flex-shrink-0">
+      <ul className="flex flex-row gap-2 sm:gap-4">
         {links.map(
           link =>
             link.show && (
               <li
                 key={link.id}
-                className="block ml-4 text-black dark:text-gray-50 nav"
+                className="block text-black dark:text-gray-50 nav"
               >
-                <Link href={link.to} target={link.external ? '_blank' : null}>{link.name}</Link>
+                <Link href={link.to} target={link.external ? '_blank' : null} className="inline-block py-2">{link.name}</Link>
               </li>
             )
         )}
       </ul>
-    </div>
+    </nav>
   )
 }
 
