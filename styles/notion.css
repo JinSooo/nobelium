@@ -131,6 +131,7 @@ pre[class*='language-'] {
   @apply px-0;
 }
 .notion-quote {
+  font-size: inherit;
   padding: 0.2em 0.9em;
 }
 .notion-hr {
